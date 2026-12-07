@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Pulse</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">Team portfolio</p>
+          <h1>Project Pulse</h1>
+        </div>
+        <div class="health-summary" aria-label="Project health summary">
+          <span class="health-dot" aria-hidden="true"></span>
+          <span id="health-label">Loading projects</span>
+        </div>
+      </header>
+
+      <section class="project-grid" id="project-grid" aria-live="polite">
+        <p class="loading-state">Loading project data...</p>
+      </section>
+    </main>
+
+    <script>
+      const grid = document.querySelector("#project-grid");
+      const healthLabel = document.querySelector("#health-label");
+
+      function statusClass(status) {
+        return `status-${String(status).toLower().replace(/[^a-z0-9]+/g, "-")}`;
+      }
+
+      function priorityClass(priority) {
+        return `priority-${String(priority).toLower().replace(/[^a-z0-9]+/g, "-")}`;
+      }
+
+      function projectCard(project) {
+        const card = document.createElement("article");
+        card.className = "project-card";
+
+        card.innerHTML = `
+          <div class="card-topline">
+            <span class="status-badge ${statusClass(project.status)}">${project.status}</span>
+            <span class="priority-badge ${priorityClass(project.priority)}">${project.priority} priority</span>
+          </div>
+          <div class="card-heading">
+            <h2>${project.name}</h2>
+            <p class="owner">${project.owner}</p>
+          </div>
+          <dl class="card-details">
+            <div>
+              <dt>Status</dt>
+              <dd>${project.status}</dd>
+            </div>
+            <div>
+              <dt>Recent activity</dt>
+              <dd>${project.recentActivity}</dd>
+            </div>
+            <div>
+              <dt>Priority</dt>
+              <dd>${project.priority}</dd>
+            </div>
+          </dl>
+        `;
+
+        return card;
+      }
+
+      fetch("project-data.json")
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`Could not load project data (${response.status})`);
+          }
+          return response.json();
+        })
+        .then((data) => {
+          const projects = data.projects || [];
+          grid.replaceChildren();
+
+          if (projects.length === 0) {
+            grid.innerHTML = '<p class="empty-state">No projects to show.</p>';
+            healthLabel.textContent = "No active projects";
+            return;
+          }
+
+          projects.forEach((project) => grid.appendChild(projectCard(project)));
+          healthLabel.textContent = `${projects.length} projects tracked`;
+        })
+        .catch((error) => {
+          grid.innerHTML = '<p class="error-state">Project data could not be loaded.</p>';
+          healthLabel.textContent = "Data unavailable";
+          console.error(error);
+        });
+    </script>
+  </body>
+</html>

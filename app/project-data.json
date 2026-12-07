@@ -1,0 +1,46 @@
+{
+  "projects": [
+    {
+      "name": "Atlas Migration",
+      "owner": "Platform Team",
+      "status": "Active",
+      "recentActivity": "Updated 18 minutes ago",
+      "priority": "High"
+    },
+    {
+      "name": "Nova Mobile",
+      "owner": "Mobile Experience",
+      "status": "At Risk",
+      "recentActivity": "Updated 2 hours ago",
+      "priority": "High"
+    },
+    {
+      "name": "Pulse Insights",
+      "owner": "Data & Analytics",
+      "status": "Active",
+      "recentActivity": "Updated yesterday",
+      "priority": "Medium"
+    },
+    {
+      "name": "Garden Refresh",
+      "owner": "Design Systems",
+      "status": "Completed",
+      "recentActivity": "Updated 3 days ago",
+      "priority": "Low"
+    },
+    {
+      "name": "Orbit Security",
+      "owner": "Security Engineering",
+      "status": "Active",
+      "recentActivity": "Updated 4 hours ago",
+      "priority": "High"
+    },
+    {
+      "name": "Harbor Rollout",
+      "owner": "Developer Experience",
+      "status": "Paused",
+      "recentActivity": "Updated 5 days ago",
+      "priority": "Medium"
+    }
+  ]
+}
